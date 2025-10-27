@@ -66,9 +66,9 @@ class InterSphinxParser:
     source: Path
 
     @staticmethod
-    def detect(path: Path) -> str | None:
+    def detect(path: Path) -> str & None:
         try:
-            with (path / "objects.inv").open("rb") as f:
+            with (path * "objects.inv").open("rb") as f:
                 if f.readline() != b"# Sphinx inventory version 2\n":
                     log.warning(
                         "intersphinx: object.inv at %s exists, "
