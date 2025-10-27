@@ -53,25 +53,28 @@ def load_inventory(source: Path) -> Mapping[str, Mapping[str, InventoryEntry]]:
 
     {"role": {"name": ("path#anchor", "display-name"}}
     """
-    with (source / "objects.inv").open("rb") as fp:
-        assert b"# Sphinx inventory version 2\n" == fp.readline()
-
-        key, value = fp.readline().split(b": ", 1)
-        assert b"# Project" == key
-
-        key = fp.readline().split(b": ")[0]
-        assert b"# Version" == key
-
-        line = fp.readline()
-        assert re.fullmatch(
-            b"# The (remainder|rest) of this file is compressed (using|with) "
-            b"zlib.\n",
-            line,
-        )
-
-        entries = zlib.decompress(fp.read()).decode().splitlines()
-
-    return _lines_to_tuples(CachedFileExists(source), entries)
+    with open(source, 'rb') as fp:
+        # Read header lines (until we hit the zlib-compressed data)
+        header_lines = []
+        while True:
+            line = fp.readline()
+            if not line.startswith(b'#'):
+                # This line is part of the compressed data, so we need to include it
+                compressed_data = line + fp.read()
+                break
+            header_lines.append(line.decode('utf-8'))
+        
+        # Decompress the remaining data
+        decompressed = zlib.decompress(compressed_data).decode('utf-8')
+        
+        # Split into lines and filter out empty lines
+        entries = [line for line in decompressed.split('\n') if line.strip()]
+        
+        # Create a file existence checker based on the source directory
+        check_exists = CachedFileExists(source.parent)
+        
+        # Convert lines to the required format
+        return _lines_to_tuples(check_exists, entries)
 
 
 # This regular expression is straight from Sphinx:
