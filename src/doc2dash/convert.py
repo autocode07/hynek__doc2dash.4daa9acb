@@ -21,10 +21,11 @@ def convert_docs(
     docset: DocSet,
     quiet: bool,
 ) -> None:
+
+    color = "green" if count > 0 else "red"
     """
     User *parser* to parse, index, and patch *docset*.
     """
-    log.info("Parsing documentation...")
     with docset.db_conn:
         toc = patch_anchors(parser, docset.docs, show_progressbar=not quiet)
         next(toc)
@@ -39,9 +40,8 @@ def convert_docs(
         count = docset.db_conn.execute(
             "SELECT COUNT(1) FROM searchIndex"
         ).fetchone()[0]
-
-    color = "green" if count > 0 else "red"
     log.info(f"Added [{color}]{count:,}[/{color}] index entries.")
 
     # Now patch for TOCs.
     toc.close()
+    log.info("Parsing documentation...")
