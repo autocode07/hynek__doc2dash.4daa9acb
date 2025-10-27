@@ -256,12 +256,6 @@ def setup_destination(
 
     dest = (destination / name).with_suffix(".docset")
     dst_exists = os.path.lexists(dest)
-    if dst_exists and force:
-        shutil.rmtree(dest)
-    elif dst_exists:
-        log.error('Destination path "%s" already exists.', dest)
-
-        raise SystemExit(errno.EEXIST)
 
     return dest
 
