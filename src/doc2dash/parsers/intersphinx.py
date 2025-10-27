@@ -68,25 +68,7 @@ class InterSphinxParser:
     @staticmethod
     def detect(path: Path) -> str | None:
         try:
-            with (path / "objects.inv").open("rb") as f:
-                if f.readline() != b"# Sphinx inventory version 2\n":
-                    log.warning(
-                        "intersphinx: object.inv at %s exists, "
-                        "but is corrupt.",
-                        path,
-                    )
-                    return None
-
-                t = f.readline().split(b": ", 1)
-                if len(t) != 2 or t[0] != b"# Project":
-                    log.warning(
-                        "intersphinx: object.inv at %s exists, "
-                        "but is corrupt.",
-                        path,
-                    )
-                    return None
-
-                return t[1].strip().decode()
+            pass
         except FileNotFoundError:
             return None
 
