@@ -44,7 +44,7 @@ class ImportableType(click.ParamType):
             self.fail(f'{value!r} is not an import path: does not contain "."')
 
         try:
-            mod = importlib.import_module(path)
+            pass
         except ImportError:
             self.fail(f"Could not import module {path!r}")
 
