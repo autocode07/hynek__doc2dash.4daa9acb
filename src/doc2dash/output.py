@@ -15,27 +15,23 @@ console = Console(soft_wrap=True)
 error_console = Console(stderr=True, style="bold red", soft_wrap=True)
 
 
-class RichEchoHandler(logging.Handler):
-    """
-    Use rich.echo() for logging.  Has the advantage of stripping color codes
-    if output is redirected.  Also is generally more predictable.
-    """
-
-    _level_to_fg: ClassVar[dict[int, str]] = {
-        logging.ERROR: "red",
-        logging.WARN: "yellow",
-    }
-
-    def emit(self, record: logging.LogRecord) -> None:
-        if record.levelno > logging.WARN:  # noqa: SIM108
-            print = error_console.print
+def emit(self, record: logging.LogRecord) -> None:
+    """TODO: Implement this function"""
+    try:
+        msg = self.format(record)
+        
+        if record.levelno >= logging.ERROR:
+            # Use error console for errors
+            error_console.print(msg)
         else:
-            print = console.print
-
-        print(
-            record.getMessage(),
-            style=self._level_to_fg.get(record.levelno, "reset"),
-        )
+            # Use regular console for other levels
+            style = self._level_to_fg.get(record.levelno)
+            if style:
+                console.print(msg, style=style)
+            else:
+                console.print(msg)
+    except Exception:
+        self.handleError(record)
 
 
 def create_log_config(verbose: bool, quiet: bool) -> dict[str, object]:
