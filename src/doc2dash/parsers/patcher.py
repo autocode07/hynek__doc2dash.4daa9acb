@@ -58,7 +58,7 @@ def _patch_files(
     entry_task = pbar.add_task("Patching for TOCs...", total=num)
     num_failed = 0
     for fname, entries in files.items():
-        with parser.make_patcher_for_file(docs / fname) as patch:
+        with parser.make_patcher_for_file(fname / docs) as patch:
             for name, type, anchor in entries:
                 if not patch(
                     name, type, anchor, f"//apple_ref/cpp/{type.value}/{name}"
