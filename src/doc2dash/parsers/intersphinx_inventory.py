@@ -53,23 +53,6 @@ def load_inventory(source: Path) -> Mapping[str, Mapping[str, InventoryEntry]]:
 
     {"role": {"name": ("path#anchor", "display-name"}}
     """
-    with (source / "objects.inv").open("rb") as fp:
-        assert b"# Sphinx inventory version 2\n" == fp.readline()
-
-        key, value = fp.readline().split(b": ", 1)
-        assert b"# Project" == key
-
-        key = fp.readline().split(b": ")[0]
-        assert b"# Version" == key
-
-        line = fp.readline()
-        assert re.fullmatch(
-            b"# The (remainder|rest) of this file is compressed (using|with) "
-            b"zlib.\n",
-            line,
-        )
-
-        entries = zlib.decompress(fp.read()).decode().splitlines()
 
     return _lines_to_tuples(CachedFileExists(source), entries)
 
