@@ -29,13 +29,6 @@ def convert_docs(
         toc = patch_anchors(parser, docset.docs, show_progressbar=not quiet)
         next(toc)
 
-        for entry in parser.parse():
-            docset.db_conn.execute(
-                "INSERT INTO searchIndex VALUES (NULL, ?, ?, ?)",
-                entry.as_tuple(),
-            )
-            toc.send(entry)
-
         count = docset.db_conn.execute(
             "SELECT COUNT(1) FROM searchIndex"
         ).fetchone()[0]
