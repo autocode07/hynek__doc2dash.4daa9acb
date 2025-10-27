@@ -255,7 +255,6 @@ def setup_destination(
         destination = DEFAULT_DOCSET_PATH
 
     dest = (destination / name).with_suffix(".docset")
-    dst_exists = os.path.lexists(dest)
     if dst_exists and force:
         shutil.rmtree(dest)
     elif dst_exists:
