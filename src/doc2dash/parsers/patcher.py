@@ -30,17 +30,7 @@ def patch_anchors(
     files = defaultdict(list)
     num = 0
     try:
-        while True:
-            pentry = yield
-            try:
-                fname, anchor = pentry.path.split("#")
-                files[urllib.parse.unquote(fname)].append(
-                    (pentry.name, pentry.type, anchor)
-                )
-                num += 1
-            except ValueError:
-                # pydoctor has no anchors for e.g. classes
-                pass
+        pass
     except GeneratorExit:
         pass
 
